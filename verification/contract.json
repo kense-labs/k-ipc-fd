@@ -1,0 +1,8 @@
+{
+  "scope": "Unix SCM_RIGHTS 描述符传递协议模型，校验句柄有效、单次附属描述符上限与对端连接存活。",
+  "domain": "对端连接状态、描述符数值与单批计数共 36 组描述符传递校验。",
+  "mutant": [
+    "    if count <= 0 || count > max_fds {",
+    "    if count <= 0 || count >= max_fds {"
+  ]
+}
