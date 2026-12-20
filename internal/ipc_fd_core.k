@@ -1,4 +1,4 @@
-namespace core;
+namespace ipc_fd_core;
 
 import std;
 

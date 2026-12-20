@@ -1,7 +1,7 @@
 namespace ipc_fd;
 
 import std;
-import .internal.core;
+import .internal.ipc_fd_core;
 
 struct FdTransfer {
     ok:          bool = false,
@@ -20,7 +20,7 @@ fn transfer_handle(peer_up: bool, fd: i64, count: i64, max_fds: i64) -> FdTransf
     if !peer_up {
         return FdTransfer { ok: false, rc: 1, .. };
     }
-    if !core::fd_open(fd) || max_fds <= 0 {
+    if !ipc_fd_core::fd_open(fd) || max_fds <= 0 {
         return FdTransfer { ok: false, rc: 2, .. };
     }
     if count <= 0 || count > max_fds {
