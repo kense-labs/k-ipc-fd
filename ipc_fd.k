@@ -10,13 +10,13 @@ struct FdTransfer {
     first_fd:    i64  = -1,
 }
 
-fn fd_diagnostic(rc: i64) -> const u8[:] {
+inline fn fd_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "peer socket disconnected"; }
     return "invalid descriptor or ancillary fd batch limit exceeded";
 }
 
-fn transfer_handle(peer_up: bool, fd: i64, count: i64, max_fds: i64) -> FdTransfer {
+inline fn transfer_handle(peer_up: bool, fd: i64, count: i64, max_fds: i64) -> FdTransfer {
     if !peer_up {
         return FdTransfer { ok: false, rc: 1, .. };
     }
